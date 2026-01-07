@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import Login from './Login';
 import BottomNav from './components/BottomNav';
 import MarketView from './views/MarketView';
 import StatsView from './views/StatsView';
@@ -10,19 +9,13 @@ import { Activity } from 'lucide-react';
 import { initRealTimeConnection } from './services/dataService';
 
 const App: React.FC = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  // Removed authentication state
   const [currentTab, setCurrentTab] = useState<Tab>(Tab.MARKET);
 
-  // Initialize Data Stream when authenticated
+  // Initialize Data Stream immediately on mount
   useEffect(() => {
-    if (isAuthenticated) {
-      initRealTimeConnection();
-    }
-  }, [isAuthenticated]);
-
-  if (!isAuthenticated) {
-    return <Login onLogin={() => setIsAuthenticated(true)} />;
-  }
+    initRealTimeConnection();
+  }, []);
 
   return (
     <div className="min-h-screen bg-gray-950 text-gray-200 font-sans selection:bg-blue-500/30">
